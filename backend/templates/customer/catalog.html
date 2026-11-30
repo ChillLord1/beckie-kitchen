@@ -1,61 +1,154 @@
+
 {% extends "base.html" %}
 
 {% block title %}Food Catalog - Becky Kitchen{% endblock %}
 
 {% block content %}
 
-    <!-- <nav>
-        <ul>
-            <li><a href="/customer/catalog">Becky Kitchen</a></li>
-            <li><a href="/customer/catalog">Catalog</a></li>
-            <li><a href="/logout">Logout</a></li>
-        </ul>
-    </nav> -->
+<div class="catalog-page">
 
-    <div class="catalog-container">
+    <!-- Welcome Section -->
 
-        <div class="catalog-header">
-            <div>
-                <h1>Welcome to Becky Kitchen</h1>
-                <p>Discover delicious meals made with love.</p>
+<section class="catalog-hero catalog-hero-premium">
+
+    {% if session.get('role', '').lower() == 'admin' %}
+        <a href="{{ url_for('menu') }}" class="back-dashboard">
+            ← Back to Dashboard
+        </a>
+    {% endif %}
+
+        <div class="catalog-hero-content">
+            <span class="catalog-tag">WELCOME TO BECKY KITCHEN</span>
+
+            <h1>
+                A Taste of Happiness,
+                <span>Served Fresh.</span>
+            </h1>
+
+            <p>
+                From our kitchen to your table, enjoy delicious
+                meals made with passion, freshness and care.
+            </p>
+
+            <a href="#our-menu" class="hero-button">
+                Discover Our Menu →
+            </a>
+
+            <div class="hero-note">
+                <span class="hero-note-line"></span>
+                <span>FRESH INGREDIENTS · GREAT FLAVOUR</span>
             </div>
         </div>
 
-        <h2>Our Menu</h2>
+        <div class="premium-hero-image">
+            <img
+                src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1000"
+                alt="Freshly prepared delicious food"
+            >
+            <div class="hero-image-label">
+                <span>MADE WITH LOVE</span>
+                <strong>Freshness in every bite.</strong>
+            </div>
+        </div>
 
+    </section>
+
+
+    <!-- Menu Heading -->
+    <section class="menu-section" id="our-menu">
+
+        <div class="menu-heading">
+            <div>
+                <span class="section-label">MADE WITH LOVE</span>
+                <h2>Explore Our Menu</h2>
+                <p>Something delicious is waiting for you.</p>
+            </div>
+
+            <span class="menu-count">03 Featured Meals</span>
+        </div>
+
+        <!-- Food Cards -->
         <div class="catalog-grid">
 
             <div class="food-card">
-                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600"
-                     alt="Fresh food bowl">
+                <div class="food-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600"
+                        alt="Fresh food bowl">
+                    <span class="food-badge">Fresh Choice</span>
+                </div>
+
                 <div class="food-card-content">
+                    <span class="food-category">FRESH & HEALTHY</span>
                     <h3>Fresh Food Bowl</h3>
-                    <p>Fresh and delicious meals prepared for you.</p>
-                    <span class="food-price">Explore Menu</span>
+                    <p>
+                        Fresh and delicious meals prepared
+                        specially for you.
+                    </p>
+                    <div class="food-card-footer">
+                        <span class="food-price">Explore Menu</span>
+                        <span class="food-arrow">→</span>
+                    </div>
                 </div>
             </div>
 
             <div class="food-card">
-                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600"
-                     alt="Delicious pizza">
+                <div class="food-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600"
+                        alt="Delicious pizza">
+                    <span class="food-badge">Customer Favourite</span>
+                </div>
+
                 <div class="food-card-content">
+                    <span class="food-category">SPECIAL SELECTION</span>
                     <h3>Delicious Pizza</h3>
-                    <p>Enjoy delicious meals made with fresh ingredients.</p>
-                    <span class="food-price">Explore Menu</span>
+                    <p>
+                        Enjoy delicious meals made with
+                        fresh ingredients.
+                    </p>
+                    <div class="food-card-footer">
+                        <span class="food-price">Explore Menu</span>
+                        <span class="food-arrow">→</span>
+                    </div>
                 </div>
             </div>
 
             <div class="food-card">
-                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600"
-                     alt="Healthy meal">
+                <div class="food-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600"
+                        alt="Healthy meal">
+                    <span class="food-badge">Healthy Pick</span>
+                </div>
+
                 <div class="food-card-content">
+                    <span class="food-category">GOODNESS IN EVERY BITE</span>
                     <h3>Healthy Meals</h3>
-                    <p>Enjoy tasty and nutritious meals every day.</p>
-                    <span class="food-price">Explore Menu</span>
+                    <p>
+                        Enjoy tasty and nutritious meals
+                        every day.
+                    </p>
+                    <div class="food-card-footer">
+                        <span class="food-price">Explore Menu</span>
+                        <span class="food-arrow">→</span>
+                    </div>
                 </div>
             </div>
 
         </div>
-    </div>
+    </section>
+
+    <!-- Bottom Banner -->
+    <section class="catalog-bottom-banner">
+        <div>
+            <span>BECKY KITCHEN</span>
+            <h2>Every meal tells a story.</h2>
+            <p>Thank you for choosing us. We are happy to serve you!</p>
+        </div>
+        <div class="banner-icon">❤️</div>
+    </section>
+
+</div>
 
 {% endblock %}

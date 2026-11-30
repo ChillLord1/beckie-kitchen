@@ -3,7 +3,7 @@ from flask import Flask, flash, redirect, render_template, request, session, url
 from flask_migrate import Migrate
 from werkzeug.security import check_password_hash, generate_password_hash
 from config import config_by_name
-from models import User, db
+from models import User, Meal, db
 from decorator import role_required
 
 
@@ -39,12 +39,15 @@ def login():
             if check_password_hash(user.password_hash, password):
                 session['user_id'] = user.id
                 session['username'] = user.username
-                session['role'] = user.role
+                session['role'] = user.role.value
+                print(user.role)
 
-                if user.role == 'ADMIN':
+                if user.role == 'admin':
                     return redirect(url_for('menu'))
 
                 return redirect(url_for('catalog'))
+            flash('Invalid username or password.', 'error')
+        else:
             flash('Invalid username or password.', 'error')
     return render_template('/login.html')
 
@@ -93,9 +96,35 @@ def catalog():
         '/customer/catalog.html'
     )
     
-@app.route('/menu')
+@app.route('/menu', methods=['GET', 'POST'])
 @role_required('admin')
 def menu():
+    if request.method == "POST":
+        try:
+            name = request.form.get('name')
+            price = request.form.get('price')
+            category = request.form.get('category')
+            description = request.form.get('description', '')
+            # img_url = request.form.get('image', '')
+
+            if Meal.query.filter_by(name=name).first():
+                flash('Meal already exist.', 'error')
+                return redirect(url_for('menu'))
+
+            new_meal = Meal()
+            new_meal.name = name
+            new_meal.price = price
+            new_meal.category = category
+            new_meal.description = description
+
+            db.session.add(new_meal)
+            db.session.commit()
+            flash('Meal added successfully.', 'success')
+            return redirect(url_for('menu'))
+        except Exception as e:
+            print(f"Error adding meal: {e}")
+            db.session.rollback()
+            flash('cannot add new meal.', 'error')
 
     return render_template(
         'admin/menu.html'
