@@ -12,7 +12,7 @@ class User(db.Model):
     password_hash = db.Column(db.String(255), nullable=False)
     name = db.Column(db.String(100), nullable=False)
     email = db.Column(db.String(120), unique=True, nullable=True)
-    role = db.Column(db.Enum(UserRole), nullable=False, default=UserRole.CUSTOMER.value)
+    role = db.Column(db.Enum(UserRole), nullable=False, default=UserRole.CUSTOMER)
     orders = db.relationship('Order', backref='customer', lazy=True)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
@@ -34,6 +34,7 @@ class Order(db.Model):
     total_price = db.Column(db.Float, nullable=False)
     status = db.Column(db.Enum(OrderStatus), default=OrderStatus.PENDING.value)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    user = db.relationship('User', back_populates='orders', lazy=True)
     items = db.relationship(
         'OrderItem', backref='order', lazy=True, cascade='all, delete-orphan'
     )
