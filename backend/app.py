@@ -117,6 +117,7 @@ def catalog():
 def menu():
     meals = Meal.query.all()
     orders = Order.query.all()
+    customers = User.query.filter_by(role='customer').all()
     revenues = db.session.query(db.func.sum(Order.total_price)).scalar() or 0
     order_pending = Order.query.filter_by(status='Pending').count()
     order_completed = Order.query.filter_by(status='Completed').count()
@@ -155,6 +156,7 @@ def menu():
         'admin/menu.html', 
         meals=meals,
         orders = orders,
+        customers = customers,
         revenues = revenues,
         order_pending = order_pending,
         order_completed = order_completed

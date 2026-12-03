@@ -68,7 +68,11 @@
             <tr>
               <td>#{{ order.id }}</td>
               <td>{{ order.user.name | capitalize }}</td>
-              <td>{{ order.items_summary }}</td>
+              <td>
+                {% for item in order.items %}
+                  {{ item.meal.name }} * {{ item.quantity }}<br>
+                {% endfor %}
+              </td>
               <td>${{ "{:,.2f}".format(order.total_price | default(0)) }}</td>
               <td>
                 <span class="badge status-{{ order.status | lower }}">
@@ -95,6 +99,45 @@
         </table>
       </div>
     </section>
+
+        <!-- Customer Table -->
+    <section id="orders-section" class="dashboard-section">
+      <h2>Recent Customer</h2>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Customer ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Join Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for customer in customers %}
+            <tr>
+              <td>#{{ customer.id }}</td>
+              <td>{{ customer.name | capitalize }}</td>
+              <td>{{ customer.email }}</td>
+              <td>#{{ customer.phone }}</td>
+              <td>{{ customer.created_at.strftime('%Y-%m-%d') }}</td>
+              <td>
+            
+              </td>
+            </tr>
+            {% else %}
+              <tr>
+                <td colspan="6" class="empty-status">No customers found.</td>
+              </tr>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
   </main>
 </div>
  
